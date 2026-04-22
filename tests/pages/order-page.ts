@@ -12,7 +12,6 @@ export class OrderPage {
   readonly confirmationPopup: Locator
   readonly logoutButton: Locator
 
-
   constructor(page: Page) {
     this.page = page
     this.statusButton = page.getByTestId('openStatusPopup-button')
@@ -33,7 +32,7 @@ export class OrderPage {
     await expect(this.commentInput).toBeVisible()
   }
 
-  async checkOrderCreate(): Promise<void>{
+  async checkOrderCreate(): Promise<void> {
     await this.nameInput.fill(faker.person.firstName())
     await this.phoneInput.fill(faker.phone.number())
     await this.commentInput.fill(faker.lorem.sentence(5))
@@ -41,6 +40,6 @@ export class OrderPage {
     await expect(this.confirmationPopup).toBeVisible()
   }
   async checkCreateOrderBtnEnabled(enabled: boolean): Promise<void> {
-    await expect(this.createOrderButton).toBeEnabled({enabled})
+    await expect(this.createOrderButton).toBeEnabled({ enabled })
   }
 }

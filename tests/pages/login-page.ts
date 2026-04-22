@@ -31,7 +31,7 @@ export class LoginPage {
     return new OrderPage(this.page)
   }
 
-  async checkInnerComponents(): Promise <void> {
+  async checkInnerComponents(): Promise<void> {
     await expect(this.usernameField).toBeVisible()
     await expect(this.passwordField).toBeVisible()
     await expect(this.signInButton).toBeVisible()
