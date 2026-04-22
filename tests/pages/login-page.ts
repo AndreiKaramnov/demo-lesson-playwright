@@ -1,4 +1,4 @@
-import { Locator, Page } from '@playwright/test'
+import { expect, Locator, Page } from '@playwright/test'
 import { OrderPage } from './order-page'
 import { SERVICE_URL } from '../../config/env-data'
 
@@ -8,6 +8,7 @@ export class LoginPage {
   readonly signInButton: Locator
   readonly usernameField: Locator
   readonly passwordField: Locator
+  readonly valError: Locator
   // add more locators here
 
   constructor(page: Page) {
@@ -15,6 +16,7 @@ export class LoginPage {
     this.signInButton = page.getByTestId('signIn-button')
     this.usernameField = page.getByTestId('username-input')
     this.passwordField = page.getByTestId('password-input')
+    this.valError = page.getByTestId('username-input-error')
     // continue with the rest of the implementation below
   }
 
@@ -29,5 +31,15 @@ export class LoginPage {
     return new OrderPage(this.page)
   }
 
-  // continue with the rest of the implementation below
+  async checkInnerComponents(): Promise<void> {
+    await expect(this.usernameField).toBeVisible()
+    await expect(this.passwordField).toBeVisible()
+    await expect(this.signInButton).toBeVisible()
+  }
+  async checkValidationError(): Promise<void> {
+    await this.usernameField.fill('2')
+    await this.passwordField.fill('2')
+    await expect(this.valError.nth(0)).toBeVisible()
+    await expect(this.valError.nth(1)).toBeVisible()
+  }
 }
